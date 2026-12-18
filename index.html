@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05050b">
+<title>BLACK HOLE | Beyond the Horizon</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #05050b;
+  --purple: #a78bfa;
+  --muted: #9999ad;
+  --line: rgba(255,255,255,.11);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+nav {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  position: absolute;
+  z-index: 10;
+  width: 100%;
+  top: 0;
+  background: rgba(5,5,11,.35);
+  backdrop-filter: blur(14px);
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.logo span { color: var(--purple); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #b6b4c5;
+  font-size: 12px;
+}
+
+.nav-links a:hover { color: white; }
+
+.hero {
+  min-height: 720px;
+  height: 100svh;
+  max-height: 950px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 72% 45%, #17112d, transparent 55%),
+    #05050b;
+}
+
+#universe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-left: 9%;
+  pointer-events: none;
+  max-width: 590px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #c1a9ff;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(65px, 10vw, 120px);
+  line-height: .88;
+  letter-spacing: -7px;
+}
+
+h1 span { color: var(--purple); }
+
+.hero-content p {
+  color: #aaa8bd;
+  max-width: 400px;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  margin-top: 30px;
+  pointer-events: auto;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  color: white;
+  padding: 14px 19px;
+  border-radius: 4px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--purple);
+  color: #090612;
+  border-color: var(--purple);
+  font-weight: 700;
+}
+
+.btn:hover { filter: brightness(1.2); }
+
+.hint {
+  position: absolute;
+  right: 7%;
+  bottom: 34px;
+  z-index: 3;
+  font-size: 10px;
+  color: #a9a4ba;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+.scroll {
+  position: absolute;
+  bottom: 34px;
+  left: 9%;
+  color: #77758b;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+section {
+  padding: 110px 9%;
+}
+
+.section-label {
+  color: var(--purple);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(38px, 6vw, 66px);
+  letter-spacing: -3px;
+  line-height: 1.05;
+}
+
+.intro {
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 22px;
+}
+
+.explore {
+  background: #090911;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  margin-top: 55px;
+  align-items: center;
+}
+
+.experiment {
+  background: #10101d;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.experiment h3 {
+  font-family: 'Space Grotesk';
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.experiment p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.range-title {
+  display: flex;
+  justify-content: space-between;
+  margin: 30px 0 14px;
+  font-size: 12px;
+}
+
+.range-title strong { color: var(--purple); }
+
+input[type=range] {
+  width: 100%;
+  accent-color: var(--purple);
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #74748a;
+  font-size: 10px;
+  margin-top: 10px;
+}
+
+.result {
+  margin-top: 25px;
+  padding: 20px;
+  background: #171426;
+  border-left: 3px solid var(--purple);
+}
+
+.result small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #a5a1b8;
+}
+
+.result h3 {
+  color: #c6adff;
+  font-size: 34px;
+  margin: 8px 0;
+}
+
+.result p { font-size: 12px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 45px;
+}
+
+.card {
+  padding: 27px;
+  background: #0c0c16;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #8d70d8;
+}
+
+.card .number {
+  color: var(--purple);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.card h3 {
+  font-family: 'Space Grotesk';
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.journey {
+  background: #090911;
+}
+
+.timeline {
+  margin-top: 45px;
+  padding-left: 27px;
+  border-left: 1px solid #65518e;
+}
+
+.timeline article {
+  margin-bottom: 36px;
+  position: relative;
+}
+
+.timeline article::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  position: absolute;
+  left: -32px;
+  top: 5px;
+  background: var(--purple);
+  box-shadow: 0 0 15px var(--purple);
+}
+
+.timeline h3 {
+  font-family: 'Space Grotesk';
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.timeline p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 620px;
+}
+
+footer {
+  padding: 45px 7%;
+  text-align: center;
+  color: #77758b;
+  font-size: 11px;
+  line-height: 2;
+  border-top: 1px solid var(--line);
+}
+
+footer strong {
+  color: var(--purple);
+  letter-spacing: 3px;
+}
+
+@media(max-width: 750px) {
+  nav { padding: 0 6%; height: 65px; }
+  .nav-links { gap: 13px; }
+  .nav-links a { font-size: 10px; }
+
+  .hero {
+    min-height: 760px;
+    height: 100svh;
+  }
+
+  .hero-content {
+    padding: 0 7%;
+    margin-top: -120px;
+  }
+
+  h1 {
+    font-size: 76px;
+    letter-spacing: -5px;
+  }
+
+  .hero-content p { font-size: 13px; }
+
+  .hint {
+    right: 7%;
+    bottom: 35px;
+    font-size: 8px;
+  }
+
+  .scroll { left: 7%; bottom: 35px; }
+
+  section { padding: 80px 7%; }
+
+  .explore-grid { grid-template-columns: 1fr; gap: 30px; }
+
+  .cards { grid-template-columns: 1fr; }
+
+  .experiment { padding: 22px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">VOID<span>.</span></div>
+  <div class="nav-links">
+    <a href="#explore">EXPERIMENT</a>
+    <a href="#science">SCIENCE</a>
+    <a href="#journey">JOURNEY</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="universe"></canvas>
+
+  <div class="hero-content">
+    <div class="eyebrow">THE UNIVERSE / BEYOND THE VISIBLE</div>
+    <h1>BLACK<br><span>HOLE.</span></h1>
+    <p>
+      Enter the realm of extreme gravity. Discover the
+      boundary where light cannot escape and time itself
+      behaves differently.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#explore">EXPLORE THE PHYSICS ↗</a>
+      <button class="btn" id="resetView">RESET VIEW</button>
+    </div>
+  </div>
+
+  <div class="scroll">SCROLL TO DISCOVER ↓</div>
+  <div class="hint">DRAG TO ROTATE / PINCH TO ZOOM</div>
+</header>
+
+<section class="explore" id="explore">
+  <div class="section-label">01 / INTERACTIVE EXPERIMENT</div>
+  <h2>Time near<br>the horizon.</h2>
+  <p class="intro">
+    Gravity affects the passage of time. Change your distance
+    from a theoretical black hole and explore the difference
+    between your clock and a distant observer's clock.
+  </p>
+
+  <div class="explore-grid">
+    <div>
+      <div class="section-label">THE EXPERIMENT</div>
+      <h2 style="font-size:35px">How fast does time flow?</h2>
+      <p class="intro">
+        Move closer to the event horizon. The closer you get,
+        the slower your clock runs relative to a distant clock.
+      </p>
+    </div>
+
+    <div class="experiment">
+      <h3>Adjust your distance</h3>
+      <p>A simplified model for a non-rotating black hole.</p>
+
+      <div class="range-title">
+        <span>Distance from center</span>
+        <strong id="distance">3.0 Rs</strong>
+      </div>
+
+      <input type="range" id="distanceSlider"
+        min="1.1" max="10" step="0.1" value="3">
+
+      <div class="range-labels">
+        <span>Near horizon</span>
+        <span>Far away</span>
+      </div>
+
+      <div class="result">
+        <small>RELATIVE CLOCK RATE</small>
+        <h3 id="rate">81.6%</h3>
+        <p id="explanation">
+          Your clock runs slower than a distant clock.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="science">
+  <div class="section-label">02 / UNDERSTAND THE UNKNOWN</div>
+  <h2>Three mysteries.<br>One black hole.</h2>
+  <p class="intro">
+    A black hole is a region of spacetime with gravity so
+    strong that nothing can escape from inside its event horizon.
+  </p>
+
+  <div class="cards">
+    <article class="card">
+      <div class="number">01 / GRAVITY</div>
+      <h3>Extreme gravity</h3>
+      <p>
+        Matter is compressed into a very small region.
+        The resulting gravitational field can become
+        extraordinarily strong.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="number">02 / EVENT HORIZON</div>
+      <h3>No return boundary</h3>
+      <p>
+        The event horizon is the boundary beyond which
+        no signal can escape to the distant universe.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="number">03 / SPACETIME</div>
+      <h3>Time dilation</h3>
+      <p>
+        A clock closer to a black hole runs slower
+        compared with a clock far away.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="journey" id="journey">
+  <div class="section-label">03 / THE JOURNEY</div>
+  <h2>Approaching<br>the unknown.</h2>
+
+  <div class="timeline">
+    <article>
+      <h3>01 — The distant observer</h3>
+      <p>
+        Far from the black hole, its gravity is less extreme.
+        You can observe the surrounding region from a distance.
+      </p>
+    </article>
+
+    <article>
+      <h3>02 — Gravitational lensing</h3>
+      <p>
+        The black hole bends spacetime, changing the paths
+        of light and distorting the appearance of objects behind it.
+      </p>
+    </article>
+
+    <article>
+      <h3>03 — The event horizon</h3>
+      <p>
+        As you approach the boundary, gravitational effects
+        become increasingly extreme. Signals sent outward
+        become increasingly redshifted.
+      </p>
+    </article>
+
+    <article>
+      <h3>04 — Beyond the horizon</h3>
+      <p>
+        Inside the event horizon, no future-directed path
+        can lead back to the outside universe.
+      </p>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <strong>VOID / BLACK HOLE EXPLORATION</strong>
+  <p>An interactive journey through gravity, space and time.</p>
+  <p>Created for Hack Club Explorables.</p>
+</footer>
+
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+import { OrbitControls } from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+
+const canvas = document.getElementById('universe');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05050b);
+
+const camera = new THREE.PerspectiveCamera(
+  45,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  100
+);
+
+camera.position.set(0, 2.5, 10);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias: true,
+  alpha: true
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.04;
+controls.enablePan = false;
+controls.minDistance = 5;
+controls.maxDistance = 15;
+controls.maxPolarAngle = Math.PI * 0.85;
+controls.target.set(2.0, 0, 0);
+
+const blackHole = new THREE.Group();
+blackHole.position.set(2.0, 0, 0);
+scene.add(blackHole);
+
+// Black central sphere
+const core = new THREE.Mesh(
+  new THREE.SphereGeometry(1, 64, 64),
+  new THREE.MeshBasicMaterial({ color: 0x000000 })
+);
+blackHole.add(core);
+
+// Glowing boundary
+const boundary = new THREE.Mesh(
+  new THREE.TorusGeometry(1.09, 0.035, 12, 128),
+  new THREE.MeshBasicMaterial({
+    color: 0xb99aff,
+    transparent: true,
+    opacity: 0.8
+  })
+);
+blackHole.add(boundary);
+
+// Accretion disk
+const diskGeometry = new THREE.RingGeometry(1.35, 3.3, 192, 8);
+
+const diskMaterial = new THREE.ShaderMaterial({
+  transparent: true,
+  side: THREE.DoubleSide,
+  depthWrite: false,
+
+  uniforms: {
+    time: { value: 0 }
+  },
+
+  vertexShader: `
+    varying vec2 vUv;
+
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix *
+        modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+
+  fragmentShader: `
+    varying vec2 vUv;
+    uniform float time;
+
+    void main() {
+      float radial = vUv.x;
+      float angle = atan(vUv.y - 0.5, vUv.x - 0.5);
+
+      float bands = sin(angle * 9.0 + time * 1.5) * 0.12;
+      float brightness = 0.65 + bands;
+
+      vec3 inner = vec3(1.0, 0.55, 0.24);
+      vec3 middle = vec3(0.72, 0.38, 1.0);
+      vec3 outer = vec3(0.22, 0.17, 0.55);
+
+      vec3 color = mix(inner, middle, smoothstep(0.0, 0.5, radial));
+      color = mix(color, outer, smoothstep(0.5, 1.0, radial));
+
+      float alpha = (1.0 - smoothstep(0.0, 1.0, radial)) * 0.8 + 0.08;
+
+      gl_FragColor = vec4(color * brightness, alpha);
+    }
+  `
+});
+
+const disk = new THREE.Mesh(diskGeometry, diskMaterial);
+disk.rotation.x = -Math.PI / 2;
+disk.rotation.z = -0.15;
+blackHole.add(disk);
+
+// Additional glowing rings
+const glowRing = new THREE.Mesh(
+  new THREE.TorusGeometry(1.55, 0.12, 12, 150),
+  new THREE.MeshBasicMaterial({
+    color: 0xffa35c,
+    transparent: true,
+    opacity: 0.55
+  })
+);
+glowRing.rotation.x = Math.PI / 2;
+blackHole.add(glowRing);
+
+// Stars
+const starPositions = [];
+
+for (let i = 0; i < 1800; i++) {
+  starPositions.push(
+    (Math.random() - 0.5) * 75,
+    (Math.random() - 0.5) * 50,
+    (Math.random() - 0.5) * 65
+  );
+}
+
+const starGeometry = new THREE.BufferGeometry();
+starGeometry.setAttribute(
+  'position',
+  new THREE.Float32BufferAttribute(starPositions, 3)
+);
+
+const starMaterial = new THREE.PointsMaterial({
+  color: 0xcac4ff,
+  size: 0.055,
+  transparent: true,
+  opacity: 0.8,
+  sizeAttenuation: true
+});
+
+const stars = new THREE.Points(starGeometry, starMaterial);
+scene.add(stars);
+
+// Soft ambient light
+scene.add(new THREE.AmbientLight(0x777099, 0.7));
+
+const light = new THREE.PointLight(0x9d75ff, 12, 20);
+light.position.set(0, 3, 4);
+scene.add(light);
+
+// Animation
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const elapsed = clock.getElapsedTime();
+
+  diskMaterial.uniforms.time.value = elapsed;
+  disk.rotation.z += 0.0008;
+  glowRing.rotation.z -= 0.0012;
+  stars.rotation.y += 0.000025;
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+animate();
+
+// Responsive canvas
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Reset camera
+document.getElementById('resetView').addEventListener('click', () => {
+  camera.position.set(0, 2.5, 10);
+  controls.target.set(2, 0, 0);
+  controls.update();
+});
+
+// Time dilation experiment
+const slider = document.getElementById('distanceSlider');
+const distance = document.getElementById('distance');
+const rate = document.getElementById('rate');
+const explanation = document.getElementById('explanation');
+
+function updateExperiment() {
+  const r = Number(slider.value);
+  const result = Math.sqrt(1 - 1 / r);
+
+  distance.textContent = r.toFixed(1) + ' Rs';
+  rate.textContent = (result * 100).toFixed(1) + '%';
+
+  if (r < 1.5) {
+    explanation.textContent =
+      'Very close to the horizon: the difference between clock rates is extreme.';
+  } else if (r < 3) {
+    explanation.textContent =
+      'Your clock runs noticeably slower than a distant clock.';
+  } else if (r < 6) {
+    explanation.textContent =
+      'Gravitational time dilation is present but less extreme.';
+  } else {
+    explanation.textContent =
+      'Your clock runs closer to the rate of a distant clock.';
+  }
+}
+
+slider.addEventListener('input', updateExperiment);
+updateExperiment();
+</script>
+
+</body>
+</html>
