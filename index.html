@@ -3,800 +3,611 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#05050b">
-<title>BLACK HOLE | Beyond the Horizon</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#030407">
+<title>BLACK HOLE — Kerr Spacetime</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
-:root {
-  --bg: #05050b;
-  --purple: #a78bfa;
-  --muted: #9999ad;
-  --line: rgba(255,255,255,.11);
+*{box-sizing:border-box}
+html,body{
+  margin:0;width:100%;height:100%;overflow:hidden;
+  background:#020306;color:#e8e8ed;
+  font-family:Arial,Helvetica,sans-serif
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: #fff;
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
+canvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  display:block;touch-action:none
 }
-
-nav {
-  height: 76px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  position: absolute;
-  z-index: 10;
-  width: 100%;
-  top: 0;
-  background: rgba(5,5,11,.35);
-  backdrop-filter: blur(14px);
-}
-
-.logo {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 4px;
-}
-
-.logo span { color: var(--purple); }
-
-.nav-links {
-  display: flex;
-  gap: 28px;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: #b6b4c5;
-  font-size: 12px;
-}
-
-.nav-links a:hover { color: white; }
-
-.hero {
-  min-height: 720px;
-  height: 100svh;
-  max-height: 950px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
+#shade{
+  position:fixed;inset:0;pointer-events:none;
   background:
-    radial-gradient(ellipse at 72% 45%, #17112d, transparent 55%),
-    #05050b;
+    radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.18) 72%,rgba(0,0,0,.7) 120%);
 }
-
-#universe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  touch-action: pan-y;
+header{
+  position:fixed;top:26px;left:28px;z-index:2;
+  pointer-events:none
 }
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  padding-left: 9%;
-  pointer-events: none;
-  max-width: 590px;
+.brand{
+  font-size:11px;letter-spacing:5px;
+  color:#d5d8e1;font-weight:600
 }
-
-.eyebrow {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: #c1a9ff;
-  margin-bottom: 25px;
+.subtitle{
+  margin-top:8px;font-size:9px;
+  letter-spacing:2.5px;color:#727887
 }
-
-h1 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(65px, 10vw, 120px);
-  line-height: .88;
-  letter-spacing: -7px;
+#status{
+  position:fixed;right:28px;top:28px;
+  font-size:9px;letter-spacing:2px;
+  color:#8d9a9e
 }
-
-h1 span { color: var(--purple); }
-
-.hero-content p {
-  color: #aaa8bd;
-  max-width: 400px;
-  font-size: 14px;
-  line-height: 1.9;
-  margin-top: 28px;
+#status:before{
+  content:"";display:inline-block;
+  width:6px;height:6px;border-radius:50%;
+  background:#b7d5d4;margin-right:9px;
+  box-shadow:0 0 10px #a7e6e0
 }
-
-.hero-actions {
-  display: flex;
-  gap: 13px;
-  margin-top: 30px;
-  pointer-events: auto;
+#controls{
+  position:fixed;bottom:25px;left:50%;
+  transform:translateX(-50%);
+  width:min(560px,calc(100% - 36px));
+  padding:17px 20px;
+  background:rgba(8,10,15,.75);
+  border:1px solid rgba(180,190,210,.13);
+  backdrop-filter:blur(18px);
+  border-radius:5px;
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:20px
 }
-
-.btn {
-  border: 1px solid var(--line);
-  background: rgba(255,255,255,.06);
-  color: white;
-  padding: 14px 19px;
-  border-radius: 4px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-decoration: none;
-  cursor: pointer;
+.control label{
+  display:flex;justify-content:space-between;
+  font-size:9px;letter-spacing:1.5px;
+  color:#a4a9b5;margin-bottom:12px
 }
-
-.btn.primary {
-  background: var(--purple);
-  color: #090612;
-  border-color: var(--purple);
-  font-weight: 700;
+.control output{color:#e5d5bd}
+input[type=range]{
+  width:100%;height:2px;appearance:none;
+  background:linear-gradient(90deg,#c4a98b,#6e7883);
+  outline:none
 }
-
-.btn:hover { filter: brightness(1.2); }
-
-.hint {
-  position: absolute;
-  right: 7%;
-  bottom: 34px;
-  z-index: 3;
-  font-size: 10px;
-  color: #a9a4ba;
-  letter-spacing: 2px;
-  pointer-events: none;
+input[type=range]::-webkit-slider-thumb{
+  appearance:none;width:10px;height:10px;
+  border-radius:50%;background:#e7d5bd;
+  border:1px solid #fff
 }
-
-.scroll {
-  position: absolute;
-  bottom: 34px;
-  left: 9%;
-  color: #77758b;
-  font-size: 10px;
-  letter-spacing: 3px;
+#hint{
+  position:fixed;bottom:112px;left:50%;
+  transform:translateX(-50%);
+  color:#777d89;font-size:9px;
+  letter-spacing:2px;white-space:nowrap;
+  pointer-events:none
 }
-
-section {
-  padding: 110px 9%;
+#error{
+  display:none;position:fixed;inset:15%;
+  color:white;background:#111;padding:20px;
+  z-index:9;overflow:auto;font-size:13px
 }
-
-.section-label {
-  color: var(--purple);
-  font-size: 10px;
-  letter-spacing: 4px;
-  margin-bottom: 20px;
-}
-
-h2 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(38px, 6vw, 66px);
-  letter-spacing: -3px;
-  line-height: 1.05;
-}
-
-.intro {
-  max-width: 620px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-  margin-top: 22px;
-}
-
-.explore {
-  background: #090911;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.explore-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 65px;
-  margin-top: 55px;
-  align-items: center;
-}
-
-.experiment {
-  background: #10101d;
-  padding: 30px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-}
-
-.experiment h3 {
-  font-family: 'Space Grotesk';
-  font-size: 22px;
-  margin-bottom: 14px;
-}
-
-.experiment p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.range-title {
-  display: flex;
-  justify-content: space-between;
-  margin: 30px 0 14px;
-  font-size: 12px;
-}
-
-.range-title strong { color: var(--purple); }
-
-input[type=range] {
-  width: 100%;
-  accent-color: var(--purple);
-}
-
-.range-labels {
-  display: flex;
-  justify-content: space-between;
-  color: #74748a;
-  font-size: 10px;
-  margin-top: 10px;
-}
-
-.result {
-  margin-top: 25px;
-  padding: 20px;
-  background: #171426;
-  border-left: 3px solid var(--purple);
-}
-
-.result small {
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #a5a1b8;
-}
-
-.result h3 {
-  color: #c6adff;
-  font-size: 34px;
-  margin: 8px 0;
-}
-
-.result p { font-size: 12px; }
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
-  margin-top: 45px;
-}
-
-.card {
-  padding: 27px;
-  background: #0c0c16;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  transition: .25s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  border-color: #8d70d8;
-}
-
-.card .number {
-  color: var(--purple);
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
-}
-
-.card h3 {
-  font-family: 'Space Grotesk';
-  font-size: 19px;
-  margin-bottom: 12px;
-}
-
-.card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.journey {
-  background: #090911;
-}
-
-.timeline {
-  margin-top: 45px;
-  padding-left: 27px;
-  border-left: 1px solid #65518e;
-}
-
-.timeline article {
-  margin-bottom: 36px;
-  position: relative;
-}
-
-.timeline article::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  position: absolute;
-  left: -32px;
-  top: 5px;
-  background: var(--purple);
-  box-shadow: 0 0 15px var(--purple);
-}
-
-.timeline h3 {
-  font-family: 'Space Grotesk';
-  font-size: 18px;
-  margin-bottom: 10px;
-}
-
-.timeline p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-  max-width: 620px;
-}
-
-footer {
-  padding: 45px 7%;
-  text-align: center;
-  color: #77758b;
-  font-size: 11px;
-  line-height: 2;
-  border-top: 1px solid var(--line);
-}
-
-footer strong {
-  color: var(--purple);
-  letter-spacing: 3px;
-}
-
-@media(max-width: 750px) {
-  nav { padding: 0 6%; height: 65px; }
-  .nav-links { gap: 13px; }
-  .nav-links a { font-size: 10px; }
-
-  .hero {
-    min-height: 760px;
-    height: 100svh;
-  }
-
-  .hero-content {
-    padding: 0 7%;
-    margin-top: -120px;
-  }
-
-  h1 {
-    font-size: 76px;
-    letter-spacing: -5px;
-  }
-
-  .hero-content p { font-size: 13px; }
-
-  .hint {
-    right: 7%;
-    bottom: 35px;
-    font-size: 8px;
-  }
-
-  .scroll { left: 7%; bottom: 35px; }
-
-  section { padding: 80px 7%; }
-
-  .explore-grid { grid-template-columns: 1fr; gap: 30px; }
-
-  .cards { grid-template-columns: 1fr; }
-
-  .experiment { padding: 22px; }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+@media(max-width:520px){
+  header{top:18px;left:17px}
+  #status{top:20px;right:17px;font-size:8px}
+  #controls{bottom:14px;padding:14px 12px;gap:10px}
+  .control label{font-size:8px;letter-spacing:1px}
+  #hint{bottom:105px;font-size:8px}
 }
 </style>
 </head>
 
 <body>
+<canvas id="scene"></canvas>
+<div id="shade"></div>
 
-<nav>
-  <div class="logo">VOID<span>.</span></div>
-  <div class="nav-links">
-    <a href="#explore">EXPERIMENT</a>
-    <a href="#science">SCIENCE</a>
-    <a href="#journey">JOURNEY</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <canvas id="universe"></canvas>
-
-  <div class="hero-content">
-    <div class="eyebrow">THE UNIVERSE / BEYOND THE VISIBLE</div>
-    <h1>BLACK<br><span>HOLE.</span></h1>
-    <p>
-      Enter the realm of extreme gravity. Discover the
-      boundary where light cannot escape and time itself
-      behaves differently.
-    </p>
-    <div class="hero-actions">
-      <a class="btn primary" href="#explore">EXPLORE THE PHYSICS ↗</a>
-      <button class="btn" id="resetView">RESET VIEW</button>
-    </div>
-  </div>
-
-  <div class="scroll">SCROLL TO DISCOVER ↓</div>
-  <div class="hint">DRAG TO ROTATE / PINCH TO ZOOM</div>
+<header>
+  <div class="brand">BLACK HOLE</div>
+  <div class="subtitle">KERR SPACETIME · RELATIVISTIC RAY TRACING</div>
 </header>
 
-<section class="explore" id="explore">
-  <div class="section-label">01 / INTERACTIVE EXPERIMENT</div>
-  <h2>Time near<br>the horizon.</h2>
-  <p class="intro">
-    Gravity affects the passage of time. Change your distance
-    from a theoretical black hole and explore the difference
-    between your clock and a distant observer's clock.
-  </p>
+<div id="status">LIVE SIMULATION</div>
+<div id="hint">DRAG TO ORBIT · ADJUST THE PARAMETERS</div>
 
-  <div class="explore-grid">
-    <div>
-      <div class="section-label">THE EXPERIMENT</div>
-      <h2 style="font-size:35px">How fast does time flow?</h2>
-      <p class="intro">
-        Move closer to the event horizon. The closer you get,
-        the slower your clock runs relative to a distant clock.
-      </p>
-    </div>
-
-    <div class="experiment">
-      <h3>Adjust your distance</h3>
-      <p>A simplified model for a non-rotating black hole.</p>
-
-      <div class="range-title">
-        <span>Distance from center</span>
-        <strong id="distance">3.0 Rs</strong>
-      </div>
-
-      <input type="range" id="distanceSlider"
-        min="1.1" max="10" step="0.1" value="3">
-
-      <div class="range-labels">
-        <span>Near horizon</span>
-        <span>Far away</span>
-      </div>
-
-      <div class="result">
-        <small>RELATIVE CLOCK RATE</small>
-        <h3 id="rate">81.6%</h3>
-        <p id="explanation">
-          Your clock runs slower than a distant clock.
-        </p>
-      </div>
-    </div>
+<div id="controls">
+  <div class="control">
+    <label>SPIN <output id="spinValue">0.92</output></label>
+    <input id="spin" type="range" min="0" max="0.998" step="0.001" value="0.92">
   </div>
-</section>
-
-<section id="science">
-  <div class="section-label">02 / UNDERSTAND THE UNKNOWN</div>
-  <h2>Three mysteries.<br>One black hole.</h2>
-  <p class="intro">
-    A black hole is a region of spacetime with gravity so
-    strong that nothing can escape from inside its event horizon.
-  </p>
-
-  <div class="cards">
-    <article class="card">
-      <div class="number">01 / GRAVITY</div>
-      <h3>Extreme gravity</h3>
-      <p>
-        Matter is compressed into a very small region.
-        The resulting gravitational field can become
-        extraordinarily strong.
-      </p>
-    </article>
-
-    <article class="card">
-      <div class="number">02 / EVENT HORIZON</div>
-      <h3>No return boundary</h3>
-      <p>
-        The event horizon is the boundary beyond which
-        no signal can escape to the distant universe.
-      </p>
-    </article>
-
-    <article class="card">
-      <div class="number">03 / SPACETIME</div>
-      <h3>Time dilation</h3>
-      <p>
-        A clock closer to a black hole runs slower
-        compared with a clock far away.
-      </p>
-    </article>
+  <div class="control">
+    <label>INCLINATION <output id="angleValue">65°</output></label>
+    <input id="angle" type="range" min="15" max="88" value="65">
   </div>
-</section>
-
-<section class="journey" id="journey">
-  <div class="section-label">03 / THE JOURNEY</div>
-  <h2>Approaching<br>the unknown.</h2>
-
-  <div class="timeline">
-    <article>
-      <h3>01 — The distant observer</h3>
-      <p>
-        Far from the black hole, its gravity is less extreme.
-        You can observe the surrounding region from a distance.
-      </p>
-    </article>
-
-    <article>
-      <h3>02 — Gravitational lensing</h3>
-      <p>
-        The black hole bends spacetime, changing the paths
-        of light and distorting the appearance of objects behind it.
-      </p>
-    </article>
-
-    <article>
-      <h3>03 — The event horizon</h3>
-      <p>
-        As you approach the boundary, gravitational effects
-        become increasingly extreme. Signals sent outward
-        become increasingly redshifted.
-      </p>
-    </article>
-
-    <article>
-      <h3>04 — Beyond the horizon</h3>
-      <p>
-        Inside the event horizon, no future-directed path
-        can lead back to the outside universe.
-      </p>
-    </article>
+  <div class="control">
+    <label>ZOOM <output id="zoomValue">1.00</output></label>
+    <input id="zoom" type="range" min="0.65" max="1.8" step="0.01" value="1">
   </div>
-</section>
+</div>
 
-<footer>
-  <strong>VOID / BLACK HOLE EXPLORATION</strong>
-  <p>An interactive journey through gravity, space and time.</p>
-  <p>Created for Hack Club Explorables.</p>
-</footer>
+<div id="error"></div>
 
-<script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+<script id="vertex" type="x-shader/x-vertex">#version 300 es
+in vec2 position;
+out vec2 vUv;
+void main(){
+  vUv=position*.5+.5;
+  gl_Position=vec4(position,0.,1.);
+}
+</script>
 
-import { OrbitControls } from
-'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+<script id="fragment" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+precision highp int;
 
-const canvas = document.getElementById('universe');
+in vec2 vUv;
+out vec4 fragColor;
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x05050b);
+uniform vec2 uResolution;
+uniform float uTime;
+uniform float uSpin;
+uniform float uInclination;
+uniform float uZoom;
+uniform float uYaw;
 
-const camera = new THREE.PerspectiveCamera(
-  45,
-  window.innerWidth / window.innerHeight,
-  0.1,
-  100
-);
+const float PI=3.14159265359;
+const int MAX_STEPS=540;
 
-camera.position.set(0, 2.5, 10);
+struct State{
+  float r;
+  float vr;
+  float th;
+  float vth;
+  float ph;
+};
 
-const renderer = new THREE.WebGLRenderer({
-  canvas,
-  antialias: true,
-  alpha: true
-});
+float Delta(float r){
+  return r*r-2.0*r+uSpin*uSpin;
+}
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
+float radialPotential(float r,float lam,float q){
+  float P=r*r+uSpin*uSpin-uSpin*lam;
+  float B=(lam-uSpin)*(lam-uSpin)+q;
+  return P*P-Delta(r)*B;
+}
 
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.dampingFactor = 0.04;
-controls.enablePan = false;
-controls.minDistance = 5;
-controls.maxDistance = 15;
-controls.maxPolarAngle = Math.PI * 0.85;
-controls.target.set(2.0, 0, 0);
+float radialDerivative(float r,float lam,float q){
+  float P=r*r+uSpin*uSpin-uSpin*lam;
+  float B=(lam-uSpin)*(lam-uSpin)+q;
+  return 4.0*r*P-(2.0*r-2.0)*B;
+}
 
-const blackHole = new THREE.Group();
-blackHole.position.set(2.0, 0, 0);
-scene.add(blackHole);
+float thetaPotential(float th,float lam,float q){
+  float s=max(sin(th),0.00001);
+  float c=cos(th);
+  return q+uSpin*uSpin*c*c-lam*lam*c*c/(s*s);
+}
 
-// Black central sphere
-const core = new THREE.Mesh(
-  new THREE.SphereGeometry(1, 64, 64),
-  new THREE.MeshBasicMaterial({ color: 0x000000 })
-);
-blackHole.add(core);
+float thetaDerivative(float th,float lam){
+  float s=max(sin(th),0.00001);
+  float c=cos(th);
+  return -2.0*uSpin*uSpin*s*c+
+    2.0*lam*lam*c/(s*s*s);
+}
 
-// Glowing boundary
-const boundary = new THREE.Mesh(
-  new THREE.TorusGeometry(1.09, 0.035, 12, 128),
-  new THREE.MeshBasicMaterial({
-    color: 0xb99aff,
-    transparent: true,
-    opacity: 0.8
-  })
-);
-blackHole.add(boundary);
+float phiDerivative(float r,float th,float lam){
+  float P=r*r+uSpin*uSpin-uSpin*lam;
+  float d=max(Delta(r),0.0000001);
+  float s=max(sin(th),0.00001);
+  return uSpin*P/d+lam/(s*s)-uSpin;
+}
 
-// Accretion disk
-const diskGeometry = new THREE.RingGeometry(1.35, 3.3, 192, 8);
+State derivative(State s,float lam,float q){
+  State d;
+  d.r=s.vr;
+  d.vr=.5*radialDerivative(s.r,lam,q);
+  d.th=s.vth;
+  d.vth=.5*thetaDerivative(s.th,lam);
+  d.ph=phiDerivative(s.r,s.th,lam);
+  return d;
+}
 
-const diskMaterial = new THREE.ShaderMaterial({
-  transparent: true,
-  side: THREE.DoubleSide,
-  depthWrite: false,
+State addState(State a,State b,float h){
+  State s;
+  s.r=a.r+b.r*h;
+  s.vr=a.vr+b.vr*h;
+  s.th=a.th+b.th*h;
+  s.vth=a.vth+b.vth*h;
+  s.ph=a.ph+b.ph*h;
+  return s;
+}
 
-  uniforms: {
-    time: { value: 0 }
-  },
+State rk4(State s,float h,float lam,float q){
+  State k1=derivative(s,lam,q);
+  State k2=derivative(addState(s,k1,h*.5),lam,q);
+  State k3=derivative(addState(s,k2,h*.5),lam,q);
+  State k4=derivative(addState(s,k3,h),lam,q);
 
-  vertexShader: `
-    varying vec2 vUv;
+  State result;
+  result.r=s.r+h*(k1.r+2.*k2.r+2.*k3.r+k4.r)/6.;
+  result.vr=s.vr+h*(k1.vr+2.*k2.vr+2.*k3.vr+k4.vr)/6.;
+  result.th=s.th+h*(k1.th+2.*k2.th+2.*k3.th+k4.th)/6.;
+  result.vth=s.vth+h*(k1.vth+2.*k2.vth+2.*k3.vth+k4.vth)/6.;
+  result.ph=s.ph+h*(k1.ph+2.*k2.ph+2.*k3.ph+k4.ph)/6.;
+  return result;
+}
 
-    void main() {
-      vUv = uv;
-      gl_Position = projectionMatrix *
-        modelViewMatrix * vec4(position, 1.0);
-    }
-  `,
+float hash21(vec2 p){
+  p=fract(p*vec2(123.34,456.21));
+  p+=dot(p,p+45.32);
+  return fract(p.x*p.y);
+}
 
-  fragmentShader: `
-    varying vec2 vUv;
-    uniform float time;
-
-    void main() {
-      float radial = vUv.x;
-      float angle = atan(vUv.y - 0.5, vUv.x - 0.5);
-
-      float bands = sin(angle * 9.0 + time * 1.5) * 0.12;
-      float brightness = 0.65 + bands;
-
-      vec3 inner = vec3(1.0, 0.55, 0.24);
-      vec3 middle = vec3(0.72, 0.38, 1.0);
-      vec3 outer = vec3(0.22, 0.17, 0.55);
-
-      vec3 color = mix(inner, middle, smoothstep(0.0, 0.5, radial));
-      color = mix(color, outer, smoothstep(0.5, 1.0, radial));
-
-      float alpha = (1.0 - smoothstep(0.0, 1.0, radial)) * 0.8 + 0.08;
-
-      gl_FragColor = vec4(color * brightness, alpha);
-    }
-  `
-});
-
-const disk = new THREE.Mesh(diskGeometry, diskMaterial);
-disk.rotation.x = -Math.PI / 2;
-disk.rotation.z = -0.15;
-blackHole.add(disk);
-
-// Additional glowing rings
-const glowRing = new THREE.Mesh(
-  new THREE.TorusGeometry(1.55, 0.12, 12, 150),
-  new THREE.MeshBasicMaterial({
-    color: 0xffa35c,
-    transparent: true,
-    opacity: 0.55
-  })
-);
-glowRing.rotation.x = Math.PI / 2;
-blackHole.add(glowRing);
-
-// Stars
-const starPositions = [];
-
-for (let i = 0; i < 1800; i++) {
-  starPositions.push(
-    (Math.random() - 0.5) * 75,
-    (Math.random() - 0.5) * 50,
-    (Math.random() - 0.5) * 65
+float noise(vec2 p){
+  vec2 i=floor(p);
+  vec2 f=fract(p);
+  f=f*f*(3.-2.*f);
+  return mix(
+    mix(hash21(i),hash21(i+vec2(1,0)),f.x),
+    mix(hash21(i+vec2(0,1)),hash21(i+vec2(1,1)),f.x),
+    f.y
   );
 }
 
-const starGeometry = new THREE.BufferGeometry();
-starGeometry.setAttribute(
-  'position',
-  new THREE.Float32BufferAttribute(starPositions, 3)
-);
+vec3 stars(float th,float ph){
+  vec2 uv=vec2(ph/(2.*PI),th/PI);
+  vec2 p=uv*vec2(950.,475.);
+  vec2 cell=floor(p);
+  vec2 local=fract(p)-.5;
 
-const starMaterial = new THREE.PointsMaterial({
-  color: 0xcac4ff,
-  size: 0.055,
-  transparent: true,
-  opacity: 0.8,
-  sizeAttenuation: true
-});
+  float h=hash21(cell);
+  float star=0.0;
 
-const stars = new THREE.Points(starGeometry, starMaterial);
-scene.add(stars);
-
-// Soft ambient light
-scene.add(new THREE.AmbientLight(0x777099, 0.7));
-
-const light = new THREE.PointLight(0x9d75ff, 12, 20);
-light.position.set(0, 3, 4);
-scene.add(light);
-
-// Animation
-const clock = new THREE.Clock();
-
-function animate() {
-  requestAnimationFrame(animate);
-
-  const elapsed = clock.getElapsedTime();
-
-  diskMaterial.uniforms.time.value = elapsed;
-  disk.rotation.z += 0.0008;
-  glowRing.rotation.z -= 0.0012;
-  stars.rotation.y += 0.000025;
-
-  controls.update();
-  renderer.render(scene, camera);
-}
-
-animate();
-
-// Responsive canvas
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-// Reset camera
-document.getElementById('resetView').addEventListener('click', () => {
-  camera.position.set(0, 2.5, 10);
-  controls.target.set(2, 0, 0);
-  controls.update();
-});
-
-// Time dilation experiment
-const slider = document.getElementById('distanceSlider');
-const distance = document.getElementById('distance');
-const rate = document.getElementById('rate');
-const explanation = document.getElementById('explanation');
-
-function updateExperiment() {
-  const r = Number(slider.value);
-  const result = Math.sqrt(1 - 1 / r);
-
-  distance.textContent = r.toFixed(1) + ' Rs';
-  rate.textContent = (result * 100).toFixed(1) + '%';
-
-  if (r < 1.5) {
-    explanation.textContent =
-      'Very close to the horizon: the difference between clock rates is extreme.';
-  } else if (r < 3) {
-    explanation.textContent =
-      'Your clock runs noticeably slower than a distant clock.';
-  } else if (r < 6) {
-    explanation.textContent =
-      'Gravitational time dilation is present but less extreme.';
-  } else {
-    explanation.textContent =
-      'Your clock runs closer to the rate of a distant clock.';
+  if(h>.986){
+    float size=mix(.018,.12,hash21(cell+4.7));
+    star=exp(-dot(local,local)/(size*size));
+    star*=mix(.5,2.5,hash21(cell+9.1));
   }
+
+  float n=noise(uv*vec2(25.,12.));
+  float n2=noise(uv*vec2(65.,32.));
+  vec3 nebula=vec3(.035,.045,.075)*pow(n*n2,2.0);
+
+  return nebula+vec3(1.0,.91,.78)*star;
 }
 
-slider.addEventListener('input', updateExperiment);
-updateExperiment();
+float getISCO(float a){
+  float z1=1.0+
+    pow(1.0-a*a,1.0/3.0)*
+    (pow(1.0+a,1.0/3.0)+pow(1.0-a,1.0/3.0));
+
+  float z2=sqrt(3.0*a*a+z1*z1);
+
+  return 3.0+z2-
+    sqrt(max(0.0,(3.0-z1)*(3.0+z1+2.0*z2)));
+}
+
+vec3 diskColor(float r,float ph,float lam){
+  float rin=getISCO(uSpin);
+  float rout=31.0;
+
+  float x=clamp((r-rin)/(rout-rin),0.,1.);
+  float inner=max(0.0001,1.0-sqrt(rin/r));
+  float temp=pow(inner,.25)*pow(rin/r,.75);
+
+  float omega=1.0/(pow(r,1.5)+uSpin);
+  float ut=(pow(r,1.5)+uSpin)/
+    (pow(r,.75)*sqrt(max(.0001,
+    pow(r,1.5)-3.*sqrt(r)+2.*uSpin)));
+
+  float redshift=1.0/max(.15,ut*(1.-omega*lam));
+  redshift=clamp(redshift,.25,2.2);
+
+  float angle=ph*5.0-uTime*.22;
+  vec2 p=vec2(ph*4.0+uTime*.09,log(r)*5.0);
+
+  float turbulence=noise(p*3.0)*.55+
+                   noise(p*8.0)*.3+
+                   noise(p*17.0)*.15;
+
+  float bands=sin(angle+noise(p*4.0)*3.0);
+  float structure=mix(.62,1.32,turbulence);
+  structure*=mix(.83,1.18,bands*.5+.5);
+
+  float temperature=temp*redshift;
+  vec3 hot=vec3(1.0,.91,.76);
+  vec3 warm=vec3(1.0,.39,.11);
+  vec3 deep=vec3(.45,.075,.025);
+
+  vec3 color=mix(deep,warm,smoothstep(.05,.48,temperature));
+  color=mix(color,hot,smoothstep(.4,.95,temperature));
+
+  float brightness=pow(max(redshift,.1),4.0);
+  brightness*=structure*2.0;
+  brightness*=smoothstep(rout,rout-3.0,r);
+  brightness*=smoothstep(rin,rin+1.0,r);
+
+  return color*brightness;
+}
+
+vec3 renderRay(vec2 pixel){
+  float inc=clamp(uInclination,.12,1.52);
+  float sn=sin(inc);
+  float cs=cos(inc);
+
+  float scale=10.5/uZoom;
+  float alpha=-pixel.x*scale/max(sn,.12);
+  float beta=pixel.y*scale;
+
+  float lam=-alpha*sn;
+  float q=beta*beta+cs*cs*(alpha*alpha-uSpin*uSpin);
+
+  if(q<0.0)return vec3(0.0);
+
+  float r0=60.0;
+  float rp=1.0+sqrt(max(0.0,1.0-uSpin*uSpin));
+
+  float R=radialPotential(r0,lam,q);
+  if(R<=0.0)return vec3(0.0);
+
+  State s;
+  s.r=r0;
+  s.vr=-sqrt(R);
+  s.th=inc;
+  s.vth=beta;
+  s.ph=uYaw;
+
+  bool escaped=false;
+  bool captured=false;
+  bool hitDisk=false;
+
+  vec3 result=vec3(0.0);
+
+  for(int i=0;i<MAX_STEPS;i++){
+    if(s.r<=rp+.035){
+      captured=true;
+      break;
+    }
+
+    if(s.r>58.0 && s.vr>0.0 && i>2){
+      escaped=true;
+      break;
+    }
+
+    float oldTheta=s.th;
+    float oldR=s.r;
+    float oldPhi=s.ph;
+
+    float h=.105/(s.r*s.r+.5*s.r+.1);
+    float d=max(Delta(s.r),.0001);
+    h=min(h,.003*d);
+
+    State next=rk4(s,h,lam,q);
+
+    if(next.r<=rp+.035){
+      captured=true;
+      break;
+    }
+
+    // Thin equatorial accretion disk crossing
+    float before=oldTheta-PI*.5;
+    float after=next.th-PI*.5;
+
+    if(before*after<=0.0 && i>1){
+      float f=clamp(abs(before)/(abs(before)+abs(after)+.000001),0.,1.);
+      float diskR=mix(oldR,next.r,f);
+      float diskPhi=mix(oldPhi,next.ph,f);
+
+      float rin=getISCO(uSpin);
+
+      if(diskR>rin && diskR<31.0){
+        result=diskColor(diskR,diskPhi,lam);
+        hitDisk=true;
+        break;
+      }
+    }
+
+    s=next;
+
+    // Keep polar angle within its physical range
+    if(s.th<0.0){
+      s.th=-s.th;
+      s.ph+=PI;
+      s.vth=-s.vth;
+    }
+    if(s.th>PI){
+      s.th=2.0*PI-s.th;
+      s.ph+=PI;
+      s.vth=-s.vth;
+    }
+  }
+
+  if(captured)return vec3(0.0);
+
+  if(hitDisk){
+    return result;
+  }
+
+  if(escaped){
+    result=stars(s.th,s.ph);
+  }
+
+  return result;
+}
+
+void main(){
+  vec2 p=(gl_FragCoord.xy-.5*uResolution)/uResolution.y;
+
+  vec3 color=renderRay(p);
+
+  // Cinematic exposure and tone mapping
+  color=vec3(1.0)-exp(-color*1.15);
+  color=pow(max(color,vec3(0.0)),vec3(.88));
+
+  // Subtle filmic contrast
+  color=color/(color+vec3(.22));
+  color=pow(color,vec3(1.0/2.2));
+
+  fragColor=vec4(color,1.0);
+}
 </script>
 
+<script>
+(() => {
+"use strict";
+
+const canvas=document.getElementById("scene");
+const errorBox=document.getElementById("error");
+const gl=canvas.getContext("webgl2",{
+  antialias:false,
+  alpha:false,
+  depth:false,
+  stencil:false,
+  powerPreference:"high-performance"
+});
+
+if(!gl){
+  errorBox.style.display="block";
+  errorBox.textContent="WebGL2 is not available in this browser. Try opening the site in an updated Chrome browser.";
+  return;
+}
+
+function shader(type,source){
+  const s=gl.createShader(type);
+  gl.shaderSource(s,source);
+  gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){
+    throw new Error(gl.getShaderInfoLog(s));
+  }
+  return s;
+}
+
+try{
+  const vs=shader(gl.VERTEX_SHADER,
+    document.getElementById("vertex").textContent);
+  const fs=shader(gl.FRAGMENT_SHADER,
+    document.getElementById("fragment").textContent);
+
+  const program=gl.createProgram();
+  gl.attachShader(program,vs);
+  gl.attachShader(program,fs);
+  gl.linkProgram(program);
+
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)){
+    throw new Error(gl.getProgramInfoLog(program));
+  }
+
+  gl.useProgram(program);
+
+  const buffer=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([
+    -1,-1, 1,-1, -1,1,
+    -1,1, 1,-1, 1,1
+  ]),gl.STATIC_DRAW);
+
+  const position=gl.getAttribLocation(program,"position");
+  gl.enableVertexAttribArray(position);
+  gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
+
+  const uniforms={
+    resolution:gl.getUniformLocation(program,"uResolution"),
+    time:gl.getUniformLocation(program,"uTime"),
+    spin:gl.getUniformLocation(program,"uSpin"),
+    inclination:gl.getUniformLocation(program,"uInclination"),
+    zoom:gl.getUniformLocation(program,"uZoom"),
+    yaw:gl.getUniformLocation(program,"uYaw")
+  };
+
+  const spinInput=document.getElementById("spin");
+  const angleInput=document.getElementById("angle");
+  const zoomInput=document.getElementById("zoom");
+
+  const spinValue=document.getElementById("spinValue");
+  const angleValue=document.getElementById("angleValue");
+  const zoomValue=document.getElementById("zoomValue");
+
+  let spin=parseFloat(spinInput.value);
+  let inclination=parseFloat(angleInput.value)*Math.PI/180;
+  let zoom=parseFloat(zoomInput.value);
+  let yaw=.45;
+
+  spinInput.oninput=()=>{
+    spin=parseFloat(spinInput.value);
+    spinValue.value=spin.toFixed(3);
+  };
+
+  angleInput.oninput=()=>{
+    inclination=parseFloat(angleInput.value)*Math.PI/180;
+    angleValue.value=angleInput.value+"°";
+  };
+
+  zoomInput.oninput=()=>{
+    zoom=parseFloat(zoomInput.value);
+    zoomValue.value=zoom.toFixed(2);
+  };
+
+  let dragging=false;
+  let lastX=0,lastY=0;
+
+  canvas.addEventListener("pointerdown",e=>{
+    dragging=true;
+    lastX=e.clientX;
+    lastY=e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+
+  canvas.addEventListener("pointermove",e=>{
+    if(!dragging)return;
+
+    const dx=e.clientX-lastX;
+    const dy=e.clientY-lastY;
+
+    yaw+=dx*.004;
+    inclination=Math.max(.12,Math.min(1.52,
+      inclination+dy*.003));
+
+    angleInput.value=Math.round(inclination*180/Math.PI);
+    angleValue.value=angleInput.value+"°";
+
+    lastX=e.clientX;
+    lastY=e.clientY;
+  });
+
+  canvas.addEventListener("pointerup",()=>dragging=false);
+  canvas.addEventListener("pointercancel",()=>dragging=false);
+
+  let start=performance.now();
+
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,1.35);
+    const w=Math.max(1,Math.floor(innerWidth*dpr));
+    const h=Math.max(1,Math.floor(innerHeight*dpr));
+
+    if(canvas.width!==w||canvas.height!==h){
+      canvas.width=w;
+      canvas.height=h;
+      gl.viewport(0,0,w,h);
+    }
+  }
+
+  function frame(now){
+    resize();
+
+    gl.useProgram(program);
+    gl.uniform2f(uniforms.resolution,canvas.width,canvas.height);
+    gl.uniform1f(uniforms.time,(now-start)*.001);
+    gl.uniform1f(uniforms.spin,spin);
+    gl.uniform1f(uniforms.inclination,inclination);
+    gl.uniform1f(uniforms.zoom,zoom);
+    gl.uniform1f(uniforms.yaw,yaw);
+
+    gl.drawArrays(gl.TRIANGLES,0,6);
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+
+}catch(e){
+  errorBox.style.display="block";
+  errorBox.textContent="Shader error:\n"+e.message;
+  console.error(e);
+}
+})();
+</script>
 </body>
 </html>
