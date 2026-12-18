@@ -335,7 +335,6 @@ vec3 renderRay(vec2 pixel){
   float lam=-alpha*sn;
   float q=beta*beta+cs*cs*(alpha*alpha-uSpin*uSpin);
 
-  if(q<0.0)return vec3(0.0);
 
   float r0=60.0;
   float rp=1.0+sqrt(max(0.0,1.0-uSpin*uSpin));
